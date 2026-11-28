@@ -1,0 +1,471 @@
+
+:root {
+  --pink: #f4c7d9;
+  --deep-pink: #c96d96;
+  --light-pink: #fff0f6;
+  --gold: #c49a50;
+  --cream: #fffaf5;
+  --purple: #9b82b8;
+  --text: #70465d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Tajawal', sans-serif;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.sparkle {
+  position: absolute;
+  color: var(--gold);
+  animation: floatSparkle linear infinite;
+  opacity: .7;
+}
+
+@keyframes floatSparkle {
+  0% {
+    transform: translateY(105vh) rotate(0);
+    opacity: 0;
+  }
+  20% { opacity: .8; }
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* شاشة البداية */
+
+.welcome-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at 20% 20%, #fff 0%, transparent 30%),
+    radial-gradient(circle at 80% 80%, #eac5de 0%, transparent 35%),
+    linear-gradient(135deg, #fce7f0, #f5d4e5, #f8e9f2);
+}
+
+.welcome-content {
+  max-width: 550px;
+  width: 100%;
+  padding: 50px 25px;
+  border: 1px solid #d4ad70;
+  outline: 5px double rgba(196,154,80,.3);
+  outline-offset: 8px;
+  border-radius: 220px 220px 35px 35px;
+  background: rgba(255,255,255,.35);
+  animation: appear 1.3s ease;
+}
+
+.crown {
+  font-size: 75px;
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.small-title, .eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 18px;
+  font-weight: bold;
+}
+
+.welcome-content h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(50px, 10vw, 76px);
+  line-height: 1.35;
+  color: #88516e;
+}
+
+.welcome-content h1 span {
+  color: var(--deep-pink);
+  text-shadow: 2px 3px 15px #fff;
+}
+
+.intro {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.royal-btn {
+  margin-top: 30px;
+  padding: 16px 32px;
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  background: linear-gradient(120deg, #c96d96, #a75d88);
+  color: white;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px #c96d9640;
+  transition: .3s;
+}
+
+.royal-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #c96d9660;
+}
+
+.bottom-decoration {
+  color: var(--gold);
+  margin-top: 35px;
+  letter-spacing: 15px;
+}
+
+/* الصفحة الرئيسية */
+
+#mainContent {
+  animation: appear 1s ease;
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 23px 7%;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #f2dce6;
+}
+
+.hero {
+  min-height: 620px;
+  padding: 90px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 35%, #fff 0%, transparent 40%),
+    linear-gradient(150deg, #fff0f6, #f9ddea, #eee0f1);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before, .hero::after {
+  content: '✧';
+  position: absolute;
+  font-size: 120px;
+  color: #d8b87550;
+}
+
+.hero::before {
+  top: 50px;
+  right: 8%;
+}
+
+.hero::after {
+  bottom: 50px;
+  left: 8%;
+}
+
+.hero-crown {
+  font-size: 85px;
+  color: var(--gold);
+  margin-bottom: 20px;
+  animation: crownFloat 3s infinite ease-in-out;
+}
+
+@keyframes crownFloat {
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(55px, 11vw, 90px);
+  line-height: 1.35;
+  color: #89526f;
+}
+
+.hero h1 span {
+  color: var(--deep-pink);
+}
+
+.hero-description {
+  max-width: 450px;
+  line-height: 2;
+  font-size: 17px;
+  margin-top: 20px;
+}
+
+.birthday-date {
+  margin-top: 30px;
+  padding: 12px 24px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.hero-hearts {
+  margin-top: 35px;
+  color: var(--deep-pink);
+}
+
+/* الفواصل */
+
+.divider {
+  text-align: center;
+  padding: 25px;
+  color: var(--gold);
+  font-size: 30px;
+}
+
+/* الرسالة */
+
+.letter-section, .gift-section, .wish-section {
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.letter-section h2, .gift-section h2, .wish-section h2 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(32px, 6vw, 46px);
+  color: #925775;
+  margin-bottom: 30px;
+}
+
+.letter-card {
+  max-width: 680px;
+  margin: auto;
+  padding: 45px clamp(20px, 7vw, 65px);
+  background: #fff;
+  border: 1px solid #e7c98d;
+  box-shadow: 0 15px 50px #a85e7c15;
+  border-radius: 5px;
+  position: relative;
+}
+
+.letter-card::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #f0dfc3;
+  pointer-events: none;
+}
+
+.letter-top {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.letter-icon {
+  font-size: 45px;
+  margin: 25px;
+}
+
+.letter-text {
+  text-align: right;
+  font-size: 17px;
+  line-height: 2.3;
+  color: #77556a;
+  position: relative;
+}
+
+.letter-signature {
+  font-family: 'Amiri', serif;
+  color: var(--deep-pink);
+  font-size: 24px;
+  margin-top: 30px;
+}
+
+/* الهدية */
+
+.gift-section {
+  background: linear-gradient(150deg, #fff1f6, #f8e6f0);
+}
+
+.gift-box {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 30px auto;
+  transition: .4s;
+}
+
+.gift-emoji {
+  font-size: 115px;
+  filter: drop-shadow(0 10px 10px #c96d9630);
+  animation: giftBounce 2s infinite;
+}
+
+.gift-hint {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-top: 10px;
+}
+
+@keyframes giftBounce {
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+.gift-box:hover {
+  transform: scale(1.12);
+}
+
+.gift-message {
+  max-width: 450px;
+  margin: 25px auto 0;
+  padding: 30px;
+  border-radius: 25px;
+  background: #fff;
+  box-shadow: 0 10px 35px #c96d9625;
+  animation: appear .7s ease;
+}
+
+.gift-crown {
+  font-size: 50px;
+}
+
+.gift-message h3 {
+  font-family: 'Amiri', serif;
+  font-size: 30px;
+  color: var(--deep-pink);
+  margin: 10px;
+}
+
+.gift-message p {
+  line-height: 2;
+}
+
+/* الأمنيات */
+
+.wish-result {
+  min-height: 90px;
+  max-width: 500px;
+  margin: 30px auto 0;
+  padding: 25px;
+  border: 1px dashed var(--gold);
+  border-radius: 20px;
+  background: #fffaf5;
+  line-height: 2;
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  color: #a65f82;
+}
+
+/* الخاتمة */
+
+.final-section {
+  padding: 90px 20px 45px;
+  text-align: center;
+  background: linear-gradient(150deg, #e9c9dc, #f7e5ef, #eee1f0);
+}
+
+.final-crown {
+  font-size: 75px;
+  color: var(--gold);
+}
+
+.final-section h2 {
+  font-family: 'Amiri', serif;
+  font-size: 45px;
+  line-height: 1.3;
+  color: #88516e;
+  margin: 25px 0;
+}
+
+.final-section p {
+  line-height: 2;
+}
+
+.final-name {
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+  color: var(--deep-pink);
+  margin: 30px;
+}
+
+.copyright {
+  margin-top: 70px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a77991;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* الجوال */
+
+@media(max-width:600px) {
+  .top-header {
+    padding: 17px 5%;
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 570px;
+    padding: 65px 20px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .letter-card {
+    padding: 35px 22px;
+  }
+
+  .letter-text {
+    font-size: 15px;
+  }
+
+  .letter-section, .gift-section, .wish-section {
+    padding: 55px 17px;
+  }
+
+  .final-section h2 {
+    font-size: 36px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
